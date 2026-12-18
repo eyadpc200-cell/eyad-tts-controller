@@ -8,8 +8,8 @@ from collections import defaultdict, deque
 from urllib.parse import urlsplit
 
 ACTIVE = {"running", "queued", "new", "starting"}
-STOPPING = {"cancelrequested", "cancelacknowledged"}
-DONE = {"complete", "error", "cancelled", "failed"}      # a session of ours is NOT running -> safe to start one
+STOPPING = {"cancelrequested"}                # transient: Kaggle is tearing the run down right now
+DONE = {"complete", "error", "cancelled", "failed", "cancelacknowledged"}   # a session of ours is NOT running -> safe to start one
 
 
 def same_key(supplied, expected) -> bool:
