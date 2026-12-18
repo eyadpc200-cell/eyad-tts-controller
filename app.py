@@ -207,7 +207,7 @@ KERNEL_METADATA = r"""{
   "enable_gpu": "true",
   "enable_tpu": "false",
   "enable_internet": "true",
-  "dataset_sources": ["eyadpc/eyad-tts-2-2", "YOUR_KAGGLE_USERNAME/eyad-secrets"],
+  "dataset_sources": ["eyadpc/finaaaal", "eyadpc/eyad-secrets"],
   "competition_sources": [],
   "kernel_sources": [],
   "model_sources": []
