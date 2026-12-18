@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: eyad-controller
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: GATEWAY_URL          # FALLBACK only now: https://embassy-doze-parade.ngrok-free.dev
+        sync: false               # the kernel reports its live tunnel URL to POST /api/report every 60 s
+      - key: REPORT_MAX_AGE_SECONDS  # optional, default 600: a report older than this = "session looks offline"
+        value: "600"
+        sync: false
+      - key: KAGGLE_KERNEL        # YOUR_KAGGLE_USERNAME/eyad-tts-server
+        sync: false
+      - key: CONTROLLER_KEY       # long random value: who may wake / release
+        sync: false
+      - key: SHUTDOWN_KEY         # same value as EYAD_SHUTDOWN_KEY in eyad_secrets.json
+        sync: false
+      - key: KAGGLE_USERNAME
+        sync: false
+      - key: KAGGLE_KEY
+        sync: false

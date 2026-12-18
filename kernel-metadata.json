@@ -1,0 +1,15 @@
+{
+  "id": "YOUR_KAGGLE_USERNAME/eyad-tts-server",
+  "title": "eyad-tts-server",
+  "code_file": "runner.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": ["eyadpc/eyad-tts-2-2", "YOUR_KAGGLE_USERNAME/eyad-secrets"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
